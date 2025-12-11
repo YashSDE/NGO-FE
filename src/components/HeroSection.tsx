@@ -34,6 +34,14 @@ const subtitleText =
     >
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
+        <video
+          src="./V-1.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-glow-pulse" />
         <div
           className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] animate-glow-pulse"
@@ -41,8 +49,7 @@ const subtitleText =
         />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-[100px]" />
       </div>
-
-      {/* ⬇️ Card + Text inside */}
+      {/* :arrow_down: Card + Text inside */}
       <div className="container mx-auto px-4 relative z-10">
         <HeroGsapCard>
           <div className="text-center max-w-4xl mx-auto">
@@ -92,7 +99,6 @@ const subtitleText =
                 </span>
               ))}
             </p>
-
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 hero-animate">
               <Button className="relative overflow-hidden rounded-full px-8 py-6 text-lg font-medium
@@ -172,6 +178,7 @@ const subtitleText =
 
           
         </div>
+      </div>
     </section>
   );
 };
