@@ -67,7 +67,7 @@
 
 
 
-  //        {/* CTA Button */}
+//        {/* CTA Button */}
 //           <div className="hidden md:block">
 //   <Button
 //     className="
@@ -196,28 +196,28 @@ const Header = () => {
 
   // 🔹 2) Click animation for nav + CTA (variant A: bounce + glow)
   const playClickAnimation = (element: HTMLElement | null) => {
-  if (!element) return;
+    if (!element) return;
 
-  const tl = gsap.timeline();
+    const tl = gsap.timeline();
 
-  tl.to(element, {
-    scale: 0.92,
-    duration: 0.1,
-    ease: "power2.out",
-  })
-    .to(element, {
-      scale: 1.08,
-      boxShadow: "0 0 28px rgba(34, 211, 238, 0.9)",
-      duration: 0.18,
-      ease: "elastic.out(1, 0.5)",
+    tl.to(element, {
+      scale: 0.92,
+      duration: 0.1,
+      ease: "power2.out",
     })
-    .to(element, {
-      scale: 1,
-      boxShadow: "0 0 0 rgba(0,0,0,0)",
-      duration: 0.25,
-      ease: "power2.inOut",
-    });
-};
+      .to(element, {
+        scale: 1.08,
+        boxShadow: "0 0 28px rgba(34, 211, 238, 0.9)",
+        duration: 0.18,
+        ease: "elastic.out(1, 0.5)",
+      })
+      .to(element, {
+        scale: 1,
+        boxShadow: "0 0 0 rgba(0,0,0,0)",
+        duration: 0.25,
+        ease: "power2.inOut",
+      });
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
@@ -230,14 +230,16 @@ const Header = () => {
               <div
                 className="p-[px] rounded-2xl bg-gradient-to-br 
                            from-[hsl(var(--gradient-start))] to-[hsl(var(--gradient-end))]
-                          shadow-[0_0_5px_hsl(var(--gradient-start)/0.7),0_0_20px_hsl(var(--gradient-end)/0.5)]"
+                          shadow-[0_0_0px_hsl(var(--gradient-start)/0.7),0_0_20px_hsl(var(--gradient-end)/0.5)]"
               >
                 {/* Inner card surface */}
-                <div className="rounded-2xl bg-[hsl(var(--surface))] flex items-center justify-center w-14 h-14 overflow-hidden">
+                <div className="rounded-2xl bg-[hsl(var(--surface))] 
+                flex items-center justify-center
+                w-20 h-20 overflow-hidden">
                   <img
                     src="/LOGO.png"
                     alt="Company Logo"
-                    className="w-90 h-90 object-contain"
+                    className="w-[80%] h-[80%] object-contain"
                   />
                 </div>
               </div>

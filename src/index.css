@@ -1,11 +1,8 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syncopate:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-
 @layer base {
   :root {
   --background: 215 75% 4%;        /* deep navy-black */
@@ -104,7 +101,6 @@
   .stats-card {
     @apply bg-gradient-to-br from-[hsl(var(--gradient-start))] to-[hsl(var(--gradient-end))];
   }
-
 .liquid-blob {
   position: absolute;
   inset: 0;
@@ -121,7 +117,6 @@
   z-index: 0;
   filter: blur(12px);
 }
-
 .btn-shine {
   background: linear-gradient(
     120deg,
@@ -130,14 +125,12 @@
     transparent 100%
   );
 }
-
 /* Aurora Glow */
 .aurora-badge {
   position: relative;
   overflow: visible;
   animation: floatBadge 4s ease-in-out infinite;
 }
-
 .aurora-badge::before {
   content: "";
   position: absolute;
@@ -154,13 +147,187 @@
   transform: translateX(-120%);
   animation: shimmerSweep 3.2s ease-in-out infinite;
 }
-
-
+.hero-badge {
+  position: relative;
+  overflow: hidden;
+  animation: badgePopFlip 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  /* animation: badgeFloat 4s ease-in-out infinite; */
+  backdrop-filter: blur(6px);
+}
+/* Rotating aurora / halo behind the badge (keep this from before) */
+.hero-badge::before {
+  content: "";
+  position: absolute;
+  inset: -14px; /* a bit larger so glow extends out */
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 180deg,
+    #6ee7ff80,
+    #3b82f680,
+    #9333ea80,
+    #f472b680,
+    #6ee7ff80
+  );
+  filter: blur(18px);
+  animation: rotateGlow 6s linear infinite;
+  z-index: -1;
+}
+/* Shimmer highlight sweeping across the badge */
+.hero-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: shimmerSweep 3.2s ease-in-out infinite;
+}
+/* === Hologram / Glitch Text inside badge === */
+.hero-badge-text {
+  position: relative;
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Hologram gradient text */
+  background: linear-gradient(
+    120deg,
+    #E5F3FF,
+    #38BDF8,
+    #A855F7,
+    #F472B6,
+    #E5F3FF
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hologramFlicker 3s ease-in-out infinite;
+}
+/* Ghost layers for glitch */
+.hero-badge-text::before,
+.hero-badge-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+.hero-badge-text::before {
+  transform: translateX(-1px);
+  color: rgba(56, 189, 248, 0.9); /* cyan */
+  animation: glitchShift 2.4s steps(2, end) infinite;
+}
+/* ====== HERO TITLE SHELL (wrapper) ====== */
+.hero-title-shell {
+  position: relative;
+  display: inline-block;
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+}
+/* Make sure the heading is above all effects */
+.hero-title {
+  position: relative;
+  z-index: 10;
+}
+/* Extra styling for the main words */
+.hero-title-main {
+  position: relative;
+  white-space: nowrap;
+}
+/* ====== ROTATING HOLOGRAPHIC RING BEHIND TITLE ====== */
+.hero-title-ring {
+  position: absolute;
+  inset: -18px -32px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    0 0 25px rgba(56, 189, 248, 0.35),
+    0 0 60px rgba(129, 140, 248, 0.25);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.22), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(244, 114, 182, 0.16), transparent 55%);
+  opacity: 0.9;
+  transform-origin: center;
+  animation: heroRingSpin 18s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+/* ====== NEON COMET UNDERLINE SWEEP ====== */
+.hero-title-orbit-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.8),
+    rgba(244, 114, 182, 0.9),
+    transparent
+  );
+  overflow: hidden;
+  transform-origin: left;
+}
+.hero-title-orbit-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 250, 252, 0.9),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: heroOrbitComet 2.6s ease-in-out infinite;
+}
+/* ====== PARTICLE AURA AROUND THE TITLE ====== */
+.hero-title-particles {
+  position: absolute;
+  inset: -10px 0;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(0.5px);
+  opacity: 0.9;
+}
+/* Using box-shadows to fake multiple particles */
+.hero-title-particles::before,
+.hero-title-particles::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+}
+.hero-title-particles::before {
+  background: rgba(56, 189, 248, 0.9);
+  box-shadow:
+    20px 0px 0 rgba(96, 165, 250, 0.8),
+    60px 10px 0 rgba(129, 140, 248, 0.7),
+    120px -6px 0 rgba(45, 212, 191, 0.85),
+    180px 4px 0 rgba(244, 114, 182, 0.9);
+  animation: particleRise 5s linear infinite;
+}
+.hero-title-particles::after {
+  background: rgba(244, 114, 182, 0.9);
+  box-shadow:
+    30px 12px 0 rgba(244, 63, 94, 0.8),
+    90px -8px 0 rgba(56, 189, 248, 0.75),
+    150px 6px 0 rgba(139, 92, 246, 0.9),
+    210px -4px 0 rgba(248, 250, 252, 0.9);
+  animation: particleRise 6.5s linear infinite reverse;
+}
 /* Keyframes */
 @keyframes rotateGlow {
   100% { transform: rotate(360deg); }
 }
-
 @keyframes shimmerSweep {
   0% {
     transform: translateX(-120%);
@@ -172,15 +339,55 @@
     transform: translateX(120%);
   }
 }
-
 @keyframes floatBadge {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
-
-
-
-
+/* Hologram flicker (subtle) */
+@keyframes hologramFlicker {
+  0%, 100% {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0);
+  }
+  7% {
+    opacity: 0.7;
+    filter: blur(0.4px);
+  }
+  8% {
+    opacity: 1;
+    filter: none;
+  }
+  15% {
+    transform: translateY(-1px) skewX(-1deg); }
+  16% {
+    transform: translateY(0) skewX(0deg); }
+  60% {
+    opacity: 0.9; }
+}
+/* Tiny jittery glitch shifts */
+@keyframes glitchShift {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+  10% {
+    clip-path: inset(0 0 40% 0);
+    transform: translate(-1px, -1px);
+  }
+  20% {
+    clip-path: inset(60% 0 0 0);
+    transform: translate(1px, 1px);
+  }
+  30% {
+    clip-path: inset(20% 0 40% 0);
+    transform: translate(-0.5px, 0.5px);
+  }
+  40%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+}
 }
 @layer utilities {
   .animate-float {
@@ -195,11 +402,8 @@
   .animate-fade-in-up {
     animation: fade-in-up 0.8s ease-out forwards;
   }
-
   .animate-logo-pulse {
-    animation: logo-pulse 4s ease-in-out infinite;
-  }
-
+    animation: logo-pulse 4s ease-in-out infinite; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -217,9 +421,56 @@
   from { transform: translateY(40px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-
 @keyframes logo-pulse {
   0%, 100% { transform: scale(1); filter: brightness(1); }
   50% { transform: scale(1.05); filter: brightness(1.1); }
 }
+@keyframes heroRingSpin {
+  0% {
+    transform: rotate(0deg) scale(1);}
+  50% {
+    transform: rotate(180deg) scale(1.03); }
+  100% {
+    transform: rotate(360deg) scale(1);}
+}
+@keyframes heroOrbitComet {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(140%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;}
+}
+@keyframes particleRise {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;}
+  20% {
+    opacity: 1;}
+  80% {
+    transform: translateY(-8px);
+    opacity: 1;}
+  100% {
+    transform: translateY(-12px);
+    opacity: 0;}
+}
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
