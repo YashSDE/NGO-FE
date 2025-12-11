@@ -11,9 +11,16 @@ const ClientLogos = () => {
   return (
     <section className="py-16 border-y border-border/30 bg-surface/30">
       <div className="container mx-auto px-4">
-        <p className="text-center text-muted-foreground mb-10 font-medium">
-          Proud Collaborations
-        </p>
+        <p
+  className="
+    text-center mb-10 font-semibold tracking-wide
+    text-transparent bg-clip-text 
+    bg-gradient-to-r from-primary to-accent
+    text-2xl md:text-3xl
+  "
+>
+  Proud Collaborations
+</p>
         
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
           {clients.map((client, index) => (
