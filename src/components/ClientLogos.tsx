@@ -10,7 +10,9 @@ const ClientLogos = () => {
 
   return (
     <section className="py-16 border-y border-border/30 bg-surface/30">
+      
       <div className="container mx-auto px-4">
+        
         <p
   className="
     text-center mb-10 font-semibold tracking-wide
