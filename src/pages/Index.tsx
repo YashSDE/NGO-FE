@@ -9,13 +9,19 @@ import ProcessSection from "@/components/ProcessSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
-
+import HomeMarqueeStrips from "@/components/HomeMarqueeStrips";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main>
         <HeroSection />
+        
+        {/* ✅ SPACE AFTER HERO */}
+  <div className="h-2 md:h-2 " />
+
+  {/* 🔜 THIS WILL BE YOUR MOVING STRIPS */}
+  <HomeMarqueeStrips />
         <ClientLogos />
         <AboutSection />
         <StatsSection />
