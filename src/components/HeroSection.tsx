@@ -178,7 +178,7 @@ const subtitleText =
 
           
         </div>
-      </div>
+    
     </section>
   );
 };
