@@ -1,11 +1,20 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syncopate:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+.logo-main {
+  width: 150px;       /* change size here */
+  height: 85px;
+  display: block;
 
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
 @layer base {
   :root {
   --background: 215 75% 4%;        /* deep navy-black */
@@ -104,7 +113,6 @@
   .stats-card {
     @apply bg-gradient-to-br from-[hsl(var(--gradient-start))] to-[hsl(var(--gradient-end))];
   }
-
 .liquid-blob {
   position: absolute;
   inset: 0;
@@ -121,7 +129,6 @@
   z-index: 0;
   filter: blur(12px);
 }
-
 .btn-shine {
   background: linear-gradient(
     120deg,
@@ -130,14 +137,12 @@
     transparent 100%
   );
 }
-
 /* Aurora Glow */
 .aurora-badge {
   position: relative;
   overflow: visible;
   animation: floatBadge 4s ease-in-out infinite;
 }
-
 .aurora-badge::before {
   content: "";
   position: absolute;
@@ -154,13 +159,505 @@
   transform: translateX(-120%);
   animation: shimmerSweep 3.2s ease-in-out infinite;
 }
+.hero-badge {
+  position: relative;
+  overflow: hidden;
+  animation: badgePopFlip 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  /* animation: badgeFloat 4s ease-in-out infinite; */
+  backdrop-filter: blur(6px);
+}
+/* Rotating aurora / halo behind the badge (keep this from before) */
+.hero-badge::before {
+  content: "";
+  position: absolute;
+  inset: -14px; /* a bit larger so glow extends out */
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 180deg,
+    #6ee7ff80,
+    #3b82f680,
+    #9333ea80,
+    #f472b680,
+    #6ee7ff80
+  );
+  filter: blur(18px);
+  animation: rotateGlow 6s linear infinite;
+  z-index: -1;
+}
+
+/* Shimmer highlight sweeping across the badge */
+.hero-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: shimmerSweep 3.2s ease-in-out infinite;
+}
+
+/* === Hologram / Glitch Text inside badge === */
+.hero-badge-text {
+  position: relative;
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  /* Hologram gradient text */
+  background: linear-gradient(
+    120deg,
+    #e5f3ff,
+    #38bdf8,
+    #a855f7,
+    #f472b6,
+    #e5f3ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  animation: hologramFlicker 3s ease-in-out infinite;
+}
+
+/* Ghost layers for glitch */
+.hero-badge-text::before,
+.hero-badge-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+.hero-badge-text::before {
+  transform: translateX(-1px);
+  color: rgba(56, 189, 248, 0.9); /* cyan */
+  animation: glitchShift 2.4s steps(2, end) infinite;
+}
 
 
+/* CLEAN, SHARP, HIGHLIGHTED HERO TEXT */
+.hero-heading {
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;  /* remove this line if you want normal case */
+  letter-spacing: 0.8em;
+
+  /* Crisp gradient text – bright, not dull */
+  background: linear-gradient(
+    120deg,
+    #f9fafb,
+    #e0f2fe,
+    #38bdf8,
+    #7dd3fc
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* No blur. Just a dark shadow to make it pop on teal background */
+  text-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.8);
+
+  /* Very subtle movement so it feels alive but stays sharp */
+  animation: heroHeadingBreath 4s ease-in-out infinite;
+}
+
+/* ====== HERO TITLE SHELL (wrapper) ====== */
+.hero-title-shell {
+  position: relative;
+  display: inline-block;
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+}
+
+/* Make sure the heading is above all effects */
+.hero-title {
+  position: relative;
+  z-index: 10;
+}
+
+.stroke-text {
+  color: transparent;
+}
+
+.hero-title,
+h1 {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important; /* ExtraBold */
+}
+/* Extra styling for the main words */
+.hero-title-main {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* ====== ROTATING HOLOGRAPHIC RING BEHIND TITLE ====== */
+.hero-title-ring {
+  position: absolute;
+  inset: -18px -32px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    0 0 25px rgba(56, 189, 248, 0.35),
+    0 0 60px rgba(129, 140, 248, 0.25);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.22), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(244, 114, 182, 0.16), transparent 55%);
+  opacity: 0.9;
+  transform-origin: center;
+  animation: heroRingSpin 18s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ====== NEON COMET UNDERLINE SWEEP ====== */
+.hero-title-orbit-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.8),
+    rgba(244, 114, 182, 0.9),
+    transparent
+  );
+  overflow: hidden;
+  transform-origin: left;
+}
+
+.hero-title-orbit-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 250, 252, 0.9),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: heroOrbitComet 2.6s ease-in-out infinite;
+}
+
+/* Using box-shadows to fake multiple particles */
+.hero-title-particles::before,
+.hero-title-particles::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+}
+
+.hero-title-particles::before {
+  background: rgba(56, 189, 248, 0.9);
+  box-shadow:
+    20px 0px 0 rgba(96, 165, 250, 0.8),
+    60px 10px 0 rgba(129, 140, 248, 0.7),
+    120px -6px 0 rgba(45, 212, 191, 0.85),
+    180px 4px 0 rgba(244, 114, 182, 0.9);
+  animation: particleRise 5s linear infinite;
+}
+
+.hero-title-particles::after {
+  background: rgba(244, 114, 182, 0.9);
+  box-shadow:
+    30px 12px 0 rgba(244, 63, 94, 0.8),
+    90px -8px 0 rgba(56, 189, 248, 0.75),
+    150px 6px 0 rgba(139, 92, 246, 0.9),
+    210px -4px 0 rgba(248, 250, 252, 0.9);
+  animation: particleRise 6.5s linear infinite reverse;
+}
+
+/* Unified style for the whole sentence */
+.hero-title-text {
+  position: relative;
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;       
+  letter-spacing: 0.16em;
+  
+  /* Gradient + text glow */
+  background: linear-gradient(
+    120deg,
+    #e5f3ff,
+    #38bdf8,
+    #a855f7,
+    #f472b6,
+    #e5f3ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0 0 4px rgba(56, 189, 248, 0.7),
+    0 0 10px rgba(129, 140, 248, 0.85),
+    0 0 18px rgba(236, 72, 153, 0.75);
+
+  animation: heroTitleBreath 4s ease-in-out infinite;
+}
+
+/* Optional hologram-style ghost layers for the WHOLE sentence */
+.hero-title-text::before,
+.hero-title-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+.hero-title-text::before {
+  transform: translateX(-1px);
+  color: rgba(56, 189, 248, 0.8);
+}
+
+.hero-title-text::after {
+  transform: translateX(1px);
+  color: rgba(244, 114, 182, 0.8);
+}
+
+
+/* CLEAN + SHARP HEADING STYLE */
+.hero-title-clean {
+  position: relative;
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;         /* remove if you want sentence case */
+  letter-spacing: 0.16em;
+
+  /* Sharp gradient text */
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a7f3ff,
+    #38bdf8,
+    #0ea5e9,
+    #38bdf8,
+    #a7f3ff,
+    #ffffff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.941),
+    0 0 18px rgba(56, 191, 248, 0.669),
+    0 6px 18px rgba(0, 0, 0, 0.8);
+
+  /* Very subtle breathing effect */
+  animation: heroHeadingBreath 4s ease-in-out infinite;
+}
+
+.hero-gold {
+  font-weight: inherit;    /* same weight as your heading */
+  background: linear-gradient(
+    90deg,
+     #fff7d1 0%,
+    #f9e9a1 15%,
+    #f4d271 30%,
+    #e7b84d 45%,
+    #d79c32 55%,
+    #f1d06c 72%,
+    #fff2b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* subtle shine highlight */
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.13),
+    0 0px 18px rgba(227, 185, 18, 0.826);
+
+  animation: goldHighlight 4s ease-in-out infinite;
+}
+
+
+.fade-in-word {
+  opacity: 0;
+  animation: fadeInWord 0.35s forwards;
+}
+
+@keyframes hero-card-glow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(129, 140, 248, 0.55),
+                0 0 40px rgba(147, 51, 234, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(129, 140, 248, 0.9),
+                0 0 60px rgba(147, 51, 234, 0.55);
+  }
+}
+
+@keyframes hero-gradient-move {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-card-gradient {
+  background-size: 200% 200%;
+  animation: hero-gradient-move 10s ease-in-out infinite;
+}
+
+
+.hero-corner-card {
+  animation: hero-card-glow 4.5s ease-in-out infinite;
+}
 /* Keyframes */
+/* KEEP: Shine for text */
+@keyframes collab-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-collab-shine {
+  background-size: 200% auto;
+  animation: collab-shine 8s linear infinite;
+}
+
+/* NEW: subtle border glow breathing (no movement) */
+@keyframes collab-borderGlow {
+  0%, 100% {
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.25),
+      0 0 0 1px rgba(255,255,255,0.10),
+      0 0 18px rgba(255,215,0,0.10);
+  }
+  50% {
+    box-shadow:
+      0 12px 34px rgba(0,0,0,0.28),
+      0 0 0 1px rgba(255,255,255,0.16),
+      0 0 26px rgba(255,215,0,0.18);
+  }
+}
+.animate-collab-borderGlow {
+  animation: collab-borderGlow 4.5s ease-in-out infinite;
+}
+
+/* NEW: unique soft sweep highlight inside badge */
+.collab-badge {
+  position: relative;
+}
+.collab-sweep {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.10) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.10) 55%,
+    transparent 100%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  filter: blur(0.5px);
+  animation: collab-sweep 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes collab-sweep {
+  0%   { transform: translateX(-60%) rotate(8deg); opacity: 0.0; }
+  20%  { opacity: 0.55; }
+  50%  { transform: translateX(60%) rotate(8deg); opacity: 0.55; }
+  80%  { opacity: 0.0; }
+  100% { transform: translateX(-60%) rotate(8deg); opacity: 0.0; }
+}
+
+
+/* //.collab-badge {
+  //animation: collabBadgeIn 1s ease-in-out infinite;
+//} */
+
+
+@keyframes lightGoldShine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 150% 50%; }
+}
+
+.light-gold-shine {
+  background-size: 180% 180%;
+  animation: lightGoldShine 4s linear infinite;
+}
+@keyframes goldShine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.animate-gold-shine {
+  background-size: 200% 200%;
+  animation: goldShine 3s linear infinite;
+}
+
+@keyframes fadeInWord {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-130%) rotate(8deg);
+  }
+  55% {
+    transform: translateX(130%) rotate(8deg);
+  }
+  100% {
+    transform: translateX(130%) rotate(8deg);
+  }
+}
+
+@keyframes goldHighlight {
+  0%, 100% {
+    letter-spacing: 0.12em;
+    filter: brightness(1);
+  }
+  50% {
+    letter-spacing: 0.13em;
+    filter: brightness(1.12);
+  }
+}
+
+
+@keyframes heroHeadingBreath {
+  0%, 100% {
+    letter-spacing: 0.16em;
+    transform: translateY(0);
+  }
+  50% {
+    letter-spacing: 0.19em;
+    transform: translateY(-1px);
+  }
+}
+
+
 @keyframes rotateGlow {
   100% { transform: rotate(360deg); }
 }
-
 @keyframes shimmerSweep {
   0% {
     transform: translateX(-120%);
@@ -172,14 +669,228 @@
     transform: translateX(120%);
   }
 }
-
 @keyframes floatBadge {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
 
+/* Hologram flicker (subtle) */
+@keyframes hologramFlicker {
+  0%, 100% {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0);
+  }
+  7% {
+    opacity: 0.7;
+    filter: blur(0.4px);
+  }
+  8% {
+    opacity: 1;
+    filter: none;
+  }
+  15% {
+    transform: translateY(-1px) skewX(-1deg); }
+  16% {
+    transform: translateY(0) skewX(0deg); }
+  60% {
+    opacity: 0.9; }
+}
+
+/* Tiny jittery glitch shifts */
+@keyframes glitchShift {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+  10% {
+    clip-path: inset(0 0 40% 0);
+    transform: translate(-1px, -1px);
+  }
+  20% {
+    clip-path: inset(60% 0 0 0);
+    transform: translate(1px, 1px);
+  }
+  30% {
+    clip-path: inset(20% 0 40% 0);
+    transform: translate(-0.5px, 0.5px);
+  }
+  40%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+ 
+}
+
+/* Subtle breathing effect for the WHOLE sentence */
+@keyframes heroTitleBreath {
+  0%, 100% {
+    letter-spacing: 0.16em;
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.7));
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    letter-spacing: 0.2em;
+    filter: drop-shadow(0 0 7px rgba(129, 140, 248, 0.95));
+    transform: translateY(-2px);
+    opacity: 0.96;
+  }
+}
+/* subtle animation without blur */
+@keyframes heroHeadingBreath {
+  0%, 100% {
+    transform: translateY(0);
+    letter-spacing: 0.10em;
+  }
+  50% {
+    transform: translateY(-2px);
+    letter-spacing: 0.15em;
+  }
+}
 
 
+.logo-halo{
+  position:absolute;
+  width:140px;
+  height:140px;
+  border-radius:9999px;
+  opacity:0;
+  pointer-events:none;
+  background: radial-gradient(circle, rgba(255,215,0,0.18), transparent 60%);
+  filter: blur(8px);
+  transform: translate(-50%, -50%);
+}
+
+
+.logo-sweep {
+  position: absolute;
+  inset: -50%;
+  opacity: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.10) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.10) 55%,
+    transparent 100%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.logo-card:hover .logo-sweep {
+  opacity: 1;
+  animation: logo-sweep-move 1.1s ease-in-out;
+}
+
+@keyframes logo-sweep-move {
+  0% { transform: translateX(-60%) rotate(8deg); }
+  100% { transform: translateX(60%) rotate(8deg); }
+}
+
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 1s linear infinite;
+}
+
+
+/* Floating Card Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.floating-card {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* VERY SLOW, CONTINUOUS SCROLLING */
+@keyframes slow-ltr {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slow-rtl {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-strip-ltr {
+  animation: slow-ltr 90s linear infinite;
+}
+
+.animate-strip-rtl {
+  animation: slow-rtl 90s linear infinite;
+}
+
+/* GOLD SWEEP ANIMATION - NO PAUSING */
+@keyframes gold-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-gold-sweep {
+  animation: gold-sweep 2.5s ease-in-out;
+}
+
+/* PREVENT ANIMATION SPEED CHANGES */
+.animate-strip-ltr,
+.animate-strip-rtl {
+  animation-play-state: running !important;
+}
 
 }
 @layer utilities {
@@ -195,12 +906,20 @@
   .animate-fade-in-up {
     animation: fade-in-up 0.8s ease-out forwards;
   }
-
   .animate-logo-pulse {
-    animation: logo-pulse 4s ease-in-out infinite;
-  }
-
+    animation: logo-pulse 4s ease-in-out infinite; }
 }
+
+
+@keyframes float-soft-hero {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-stats-float {
+  animation: float-soft-hero 6s ease-in-out infinite;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
@@ -217,9 +936,290 @@
   from { transform: translateY(40px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-
 @keyframes logo-pulse {
   0%, 100% { transform: scale(1); filter: brightness(1); }
   50% { transform: scale(1.05); filter: brightness(1.1); }
 }
+@keyframes heroRingSpin {
+  0% {
+    transform: rotate(0deg) scale(1);}
+  50% {
+    transform: rotate(180deg) scale(1.03); }
+  100% {
+    transform: rotate(360deg) scale(1);}
+}
+@keyframes heroOrbitComet {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(140%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;}
+}
+@keyframes particleRise {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;}
+  20% {
+    opacity: 1;}
+  80% {
+    transform: translateY(-8px);
+    opacity: 1;}
+  100% {
+    transform: translateY(-12px);
+    opacity: 0;}
+}
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
+@keyframes heroOrbitComet {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(140%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;}
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;}
+  20% {
+    opacity: 1;}
+  80% {
+    transform: translateY(-8px);
+    opacity: 1;}
+  100% {
+    transform: translateY(-12px);
+    opacity: 0;}
+}
+/* Gold Quotes */
+.gold-quote {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+
+  /* Gold gradient */
+  background: linear-gradient(90deg, #f6e7b2, #d4af37, #f6e7b2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Glow */
+  text-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+
+  /* Shimmer */
+  background-size: 220% auto;
+  animation: goldShimmer 3.5s linear infinite;
+}
+
+/* Pause shimmer on hover = premium */
+.gold-quote:hover {
+  animation-play-state: paused;
+  text-shadow: 0 0 34px rgba(212, 175, 55, 0.35);
+  filter: saturate(1.15);
+  transition: 0.35s ease;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Instagram pill polish (optional, safe) */
+.insta-only {
+  will-change: transform;
+}
+
+/* Optional: slightly better responsiveness for the big 3D image */
+@media (max-width: 700px) {
+  .gold-quote {
+    font-size: 85px;
+  }
+  .insta-only {
+    padding: 10px 14px;
+  }
+}
+/* GOLDEN GLOW */
+.gold-glow {
+  transition: all 0.35s ease;
+}
+.gold-glow:hover {
+  box-shadow: 0 0 25px rgba(253, 224, 71, 0.85),
+              0 0 55px rgba(253, 224, 71, 0.35);
+  transform: translateY(-6px) scale(1.08);
+}
+
+/* GOLDEN IMAGE HOVER */
+.gold-image {
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+.gold-image:hover {
+  filter: drop-shadow(0 0 40px rgba(253,224,71,0.55));
+  transform: scale(1.04);
+}
+
+/* TEXT FLIP EFFECT */
+@keyframes wordAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-hide {
+  opacity: 0;
+  display: inline-block;
+}
+
+/* Animated gradient glowing border for cards */
+.animated-gradient-border {
+  position: relative;
+  border-radius: 1rem;
+  overflow: visible;
+  z-index: 10;
+}
+
+.animated-gradient-border::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 1rem;
+  background: linear-gradient(270deg, #5a67d8, #6b46c1, #3182ce, #9f7aea);
+  background-size: 600% 600%;
+  animation: borderGradient 8s ease infinite;
+  filter: blur(6px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+@keyframes borderGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Darker heading background */
+.app-heading-bg {
+  background: rgba(0, 0, 0, 0.6); /* Slightly dark transparent background */
+  transition: background-color 0.3s ease;
+}
+
+/* On hover, keep background same or slightly darker */
+.group:hover .app-heading-bg {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Heading text - normal state */
+.app-heading-text {
+  color: #ddd; /* Light grey for subtle contrast */
+  transition: color 0.3s ease;
+}
+
+/* Heading text - highlight on hover */
+.group:hover .app-heading-text {
+  color: #170947; /* Highlight color in purple-blue tone matching theme */
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px 0 rgba(127, 88, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 16px 6px rgba(127, 88, 255, 0.9);
+  }
+}
+
+/* Button styles */
+.discover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: hsl(var(--primary));
+  color: white;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* 🖱️ DESKTOP HOVER — soft glow */
+.discover-btn:hover {
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.35),
+    inset 0 0 18px hsl(var(--primary) / 0.5);
+}
+
+/* ✋ TOUCH / CLICK — stronger press glow */
+.discover-btn:active {
+  transform: scale(0.96);
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.45),
+    inset 0 0 26px hsl(var(--primary) / 0.65);
+}
+
+/* ⌨️ Accessibility */
+.discover-btn:focus-visible {
+  outline: none;
+}
+.word-show {
+  display: inline-block;
+  animation: wordAppear 500ms ease-out forwards;
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 100%;
+  animation: gradient-x 3s ease infinite;
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 100%;
+  animation: gradient-x 3s ease infinite;
+}
