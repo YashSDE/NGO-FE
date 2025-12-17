@@ -6,8 +6,8 @@
 @tailwind utilities;
 
 .logo-main {
-  width: 85px;       /* change size here */
-  height: 80px;
+  width: 150px;       /* change size here */
+  height: 85px;
   display: block;
 
   background: transparent !important;
@@ -15,7 +15,6 @@
   box-shadow: none !important;
   filter: none !important;
 }
-
 @layer base {
   :root {
   --background: 215 75% 4%;        /* deep navy-black */

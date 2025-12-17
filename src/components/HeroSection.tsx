@@ -1333,7 +1333,7 @@ const HeroSection = () => {
             </div>
           </HeroGsapCard>
         </div>
-    
+      </div>
     </section>
   );
 };

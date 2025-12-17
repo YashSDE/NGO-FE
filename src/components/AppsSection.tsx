@@ -26,20 +26,20 @@ const AppsSection = () => {
 
         // Make cards visible immediately
         gsap.set(cardsRef.current, { opacity: 1 });
-        
+
         // Unique staggered entrance - cards fly in from different directions with rotation
         cardsRef.current.forEach((card, index) => {
           if (!card) return;
-          
+
           // Different entrance direction for each card
           const directions = [
             { x: -200, rotation: -180 }, // Left with spin
             { y: -200, rotation: 360 },   // Top with full rotation
             { x: 200, rotation: 180 }     // Right with spin
           ];
-          
+
           const direction = directions[index % 3];
-          
+
           gsap.fromTo(
             card,
             {
@@ -66,27 +66,27 @@ const AppsSection = () => {
         });
 
         cardsRef.current.forEach((card) => {
-  if (card) {
-    // Wait till entrance animation finishes before starting float
-    gsap.to(cardsRef.current, {
-  y: -3,
-  duration: 2,
-  repeat: -1,
-  yoyo: true,
-  ease: "sine.inOut",
-  delay: 1.6,
-  stagger: 0
-});
-  }
-});
+          if (card) {
+            // Wait till entrance animation finishes before starting float
+            gsap.to(cardsRef.current, {
+              y: -3,
+              duration: 2,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              delay: 1.6,
+              stagger: 0
+            });
+          }
+        });
 
         // Phone screen parallax effect on hover
         cardsRef.current.forEach((card) => {
           if (!card) return;
-          
+
           const phone = card.querySelector(".phone-container");
           if (!phone) return;
-          
+
           const handleMouseEnter = () => {
             gsap.to(phone, {
               scale: 1.05,
@@ -144,7 +144,7 @@ const AppsSection = () => {
       if (typeof window !== 'undefined') {
         const gsap = (window as any).gsap;
         const ScrollTrigger = (window as any).ScrollTrigger;
-        
+
         if (gsap && ScrollTrigger) {
           const triggers = ScrollTrigger.getAll();
           triggers.forEach((t: any) => t.kill());
@@ -187,16 +187,16 @@ const AppsSection = () => {
   ];
 
   const cardBackgrounds = [
-  "bg-gradient-to-br from-indigo-900 to-purple-500",
-  "bg-gradient-to-br from-blue-900 to-sky-400",
-  "bg-gradient-to-br from-slate-800 to-blue-600",
-];
+    "bg-gradient-to-br from-indigo-900 to-purple-500",
+    "bg-gradient-to-br from-blue-900 to-sky-400",
+    "bg-gradient-to-br from-slate-800 to-blue-600",
+  ];
   return (
     <section ref={sectionRef} className="pb-4 pt-0 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-purple-500/20 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: "1s" }} />
-      
+
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
@@ -212,7 +212,7 @@ const AppsSection = () => {
           />
         ))}
       </div>
-      
+
       <style>{`
         ${[...Array(20)].map((_, i) => `
           @keyframes float-${i} {
@@ -254,11 +254,11 @@ const AppsSection = () => {
             <Sparkles className="w-3 h-3 animate-pulse" style={{ animationDelay: "0.3s" }} />
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-  Explore <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 bg-[length:200%_auto] animate-gradient">Our Innovations</span>
-</h2>
+            Explore <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 bg-[length:200%_auto] animate-gradient">Our Innovations</span>
+          </h2>
 
           <p className="text-gray-300 text-sm max-w-xl mx-auto">
-            Explore our portfolio of mobile applications designed to solve real-world problems 
+            Explore our portfolio of mobile applications designed to solve real-world problems
             and enhance user experiences.
           </p>
         </div>
@@ -272,10 +272,10 @@ const AppsSection = () => {
               style={{ transformStyle: "preserve-3d" }}
             >
 
-       {/* Holographic Shine Effect */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-           <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 animate-shimmer" />
-           </div>
+              {/* Holographic Shine Effect */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 animate-shimmer" />
+              </div>
 
               {/* App Info Header */}
               <div className="p-4 pb-2 relative">
@@ -301,37 +301,37 @@ const AppsSection = () => {
                     backgroundSize: "40px 40px"
                   }} />
                 </div>
-                
+
                 <div className="phone-container w-60 h-[380px] rounded-[36px] bg-gray-900 border-[3px] border-gray-700 relative overflow-hidden shadow-2xl" style={{ transformStyle: "preserve-3d" }}>
                   {/* Phone Screen with Gradient Animation */}
                   <div className="absolute inset-2 rounded-[32px] bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-blue-500/20 bg-[length:200%_200%] animate-gradient-slow flex items-center justify-center overflow-hidden">
                     {/* Glowing Orbs */}
                     <div className="absolute top-1/4 left-1/4 w-16 h-16 bg-blue-500/30 rounded-full blur-2xl animate-pulse" />
                     <div className="absolute bottom-1/4 right-1/4 w-16 h-16 bg-purple-500/30 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "1s" }} />
-                    
+
                     {/* Image and Content */}
                     <div className="absolute inset-0 flex flex-col">
                       {/* Image */}
                       <div className="flex-1 relative">
-                        <img 
-                          src={app.image} 
+                        <img
+                          src={app.image}
                           alt={app.name}
                           className="w-full h-full object-cover rounded-t-[32px]"
                         />
                       </div>
-                      
+
                       {/* Bottom section with heading and name */}
                       <div className="app-heading-bg p-3 absolute bottom-0 left-0 right-0 rounded-b-lg">
-  <p className="text-[9px] app-heading-text font-semibold tracking-wider mb-0.5 uppercase">{app.heading}</p>
-  <p className="text-sm font-bold app-heading-text">{app.name}</p>
-</div>
+                        <p className="text-[9px] app-heading-text font-semibold tracking-wider mb-0.5 uppercase">{app.heading}</p>
+                        <p className="text-sm font-bold app-heading-text">{app.name}</p>
+                      </div>
 
                     </div>
                   </div>
-                  
+
                   {/* Notch with Glow */}
                   <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-gray-900 rounded-full shadow-inner" />
-                  
+
                   {/* Screen Reflection */}
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none rounded-[36px]" />
                 </div>
@@ -343,14 +343,14 @@ const AppsSection = () => {
           ))}
         </div>
 
-        </div> {/* container div ending here, after cards */}
-{/* Add the button here */}
-<div className="flex justify-center mt-12 mb-6">
-  <button type="button" className="discover-btn">
-    Discover More
-    <span>➡️</span>
-  </button>
-</div>
+      </div> {/* container div ending here, after cards */}
+      {/* Add the button here */}
+      <div className="flex justify-center mt-12 mb-6">
+        <button type="button" className="discover-btn">
+          Discover More
+          <span>➡️</span>
+        </button>
+      </div>
 
     </section>
   );

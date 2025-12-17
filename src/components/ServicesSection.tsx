@@ -1,4 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
+
+//  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+// import { ScrollSmoother, ScrollTrigger } from "gsap/all";
+// import { SplitText } from "gsap/all";
+// import {services} from "../components/ui/index"////
+// import { useMediaQuery } from "react-responsive";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type Service = {
+  title: string;
+  tagline: string;
+  description: string;
+  image: string;
+};
 
 const ServicesSection = () => {
   const [showLabel, setShowLabel] = useState(false);
@@ -7,6 +25,8 @@ const ServicesSection = () => {
   const [showSolution, setShowSolution] = useState(false);
   const [showSubtitle, setShowSubtitle] = useState(false);
   const [showLine, setShowLine] = useState(false);
+
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setTimeout(() => setShowLabel(true), 200);
@@ -17,7 +37,22 @@ const ServicesSection = () => {
     setTimeout(() => setShowLine(true), 2800);
   }, []);
 
-  const services = [
+  // Refresh after page assets load (helps Safari/iOS jumpiness)
+  useEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
+  const computePinType = () => {
+    const docEl = document.documentElement;
+    const style = getComputedStyle(docEl);
+    return style.transform !== "none" || (style as any).webkitTransform
+      ? "transform"
+      : "fixed";
+  };
+
+  const services: Service[] = [
     {
       title: "Website Development",
       tagline: "Build Your Digital Presence",
@@ -104,8 +139,87 @@ const ServicesSection = () => {
     },
   ];
 
+  /**
+   * ✅ Card-by-card stagger pop (NO blur)
+   * - Fade + move up + scale up + tiny rotate reset
+   * - Triggered once when grid enters
+   */
+  useGSAP(
+    () => {
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      const cards = gsap.utils.toArray<HTMLElement>(
+        el.querySelectorAll(".service-card")
+      );
+
+      if (!cards.length) return;
+
+      if (prefersReduced) {
+        gsap.set(cards, { clearProps: "all", autoAlpha: 1 });
+        return;
+      }
+
+      // ✅ base settings for better 3D + smoother rendering
+      gsap.set(cards, {
+        // transformPerspective:30,
+        transformStyle: "preserve-3d",
+        willChange: "transform, opacity, filter",
+      });
+
+      // ✅ initial state (with OPTIONAL blur)
+      gsap.set(cards, {
+        y: 70,
+        scale: 0.92,
+        rotationX: 10,
+        rotationY: -6,
+        autoAlpha: 0,
+        filter: "blur(10px)", // ✅ blur enabled (reduce to 6px if you want softer)
+        transformOrigin: "50% 70%",
+        force3D: true,
+      });
+
+      // ✅ EACH card animates on its own trigger (not as a group)
+      cards.forEach((card, i) => {
+        gsap.to(card, {
+          y: 0,
+          scale: 1,
+          rotationX: 1,
+          rotationY: 1,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          duration: 0.1,
+          ease: "expo.out",
+
+          // ⭐ micro-delay makes same-row cards feel “one-by-one”, not all together
+          delay: (i % 4) * 0.0001,
+
+          scrollTrigger: {
+            trigger: card,
+            start: "top 95%",
+            toggleActions: "play",
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+
+      return () => {
+        ScrollTrigger.getAll().forEach((t) => t.kill());
+      };
+    },
+    { scope: sectionRef }
+  );
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden"
     >
@@ -160,7 +274,7 @@ const ServicesSection = () => {
               transformStyle: "preserve-3d",
             }}
           >
-            {/* Cube faces - transparent cyan wireframe style */}
+            {/* Cube faces */}
             <div
               className="absolute w-6 h-6 border border-cyan-400/20 backdrop-blur-sm"
               style={{
@@ -243,9 +357,7 @@ const ServicesSection = () => {
               style={{
                 color: "#ffffff",
                 opacity: showAny ? 1 : 0,
-                transform: showAny
-                  ? "translateY(0) scale(1)"
-                  : "translateY(50px) scale(0.8)",
+                transform: showAny ? "translateY(0) scale(1)" : "translateY(50px) scale(0.8)",
                 filter: showAny ? "blur(0)" : "blur(15px)",
                 transition: "all 1s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 textShadow:
@@ -284,12 +396,8 @@ const ServicesSection = () => {
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
                 opacity: showDigital ? 1 : 0,
-                transform: showDigital
-                  ? "translateY(0) scale(1)"
-                  : "translateY(50px) scale(0.8)",
-                filter: showDigital
-                  ? "blur(0) brightness(1.2)"
-                  : "blur(10px) brightness(1)",
+                transform: showDigital ? "translateY(0) scale(1)" : "translateY(50px) scale(0.8)",
+                filter: showDigital ? "blur(0) brightness(1.2)" : "blur(10px) brightness(1)",
                 transition: "all 1s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 textShadow: "0 0 6px rgba(34, 211, 238, 0.5)",
                 display: "inline-block",
@@ -327,12 +435,8 @@ const ServicesSection = () => {
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
                 opacity: showSolution ? 1 : 0,
-                transform: showSolution
-                  ? "translateY(0) scale(1)"
-                  : "translateY(50px) scale(0.8)",
-                filter: showSolution
-                  ? "blur(0) brightness(1.2)"
-                  : "blur(10px) brightness(1)",
+                transform: showSolution ? "translateY(0) scale(1)" : "translateY(50px) scale(0.8)",
+                filter: showSolution ? "blur(0) brightness(1.2)" : "blur(10px) brightness(1)",
                 transition: "all 1s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 textShadow: "0 0 6px rgba(34, 211, 238, 0.5)",
                 display: "inline-block",
@@ -368,51 +472,28 @@ const ServicesSection = () => {
               100% { left: 200%; }
             }
             
-            /* Floating particles animations */
             ${[...Array(20)]
               .map(
                 (_, i) => `
               @keyframes float-${i} {
-                0%, 100% { 
-                  transform: translateY(0) translateX(0); 
-                  opacity: 0; 
-                }
+                0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
                 10% { opacity: 1; }
                 90% { opacity: 1; }
-                100% { 
-                  transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px); 
-                  opacity: 0; 
-                }
+                100% { transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px); opacity: 0; }
               }
             `
               )
               .join("")}
 
-            /* Floating cubes animations */
             ${[...Array(12)]
               .map(
                 (_, i) => `
               @keyframes floatCube-${i} {
-                0% {
-                  transform: translateY(0) translateX(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
-                  opacity: 0;
-                }
-                10% {
-                  opacity: 0.6;
-                }
-                50% {
-                  transform: translateY(-50vh) translateX(${Math.random() * 40 - 20}px) 
-                             rotateX(180deg) rotateY(360deg) rotateZ(180deg);
-                  opacity: 0.4;
-                }
-                90% {
-                  opacity: 0.6;
-                }
-                100% {
-                  transform: translateY(-100vh) translateX(${Math.random() * 60 - 30}px) 
-                             rotateX(360deg) rotateY(720deg) rotateZ(360deg);
-                  opacity: 0;
-                }
+                0% { transform: translateY(0) translateX(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); opacity: 0; }
+                10% { opacity: 0.6; }
+                50% { transform: translateY(-50vh) translateX(${Math.random() * 40 - 20}px) rotateX(180deg) rotateY(360deg) rotateZ(180deg); opacity: 0.4; }
+                90% { opacity: 0.6; }
+                100% { transform: translateY(-100vh) translateX(${Math.random() * 60 - 30}px) rotateX(360deg) rotateY(720deg) rotateZ(360deg); opacity: 0; }
               }
             `
               )
@@ -451,8 +532,8 @@ const ServicesSection = () => {
           />
         </div>
 
-        {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {/* ✅ Services Grid (keep your className) */}
+        <div className="services-pin-box grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {services.map((service, index) => (
             <ServiceCard key={index} service={service} index={index} />
           ))}
@@ -463,17 +544,17 @@ const ServicesSection = () => {
 };
 
 // ServiceCard component remains exactly the same...
-const ServiceCard = ({ service, index }) => {
+const ServiceCard = ({ service, index }: { service: Service; index: number }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  const getAnimationDirection = (idx) => {
+  const getAnimationDirection = (idx: number) => {
     const directions = ["bottom-left", "bottom-right", "top-left", "top-right"];
     return directions[idx % 4];
   };
 
   const animationDirection = getAnimationDirection(index);
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!isHovered) {
       const rect = e.currentTarget.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -485,7 +566,6 @@ const ServiceCard = ({ service, index }) => {
 
   const getImageTransform = () => {
     if (!isHovered) return "translate(0, 0)";
-
     switch (animationDirection) {
       case "bottom-left":
         return "translate(-100%, 100%)";
@@ -520,8 +600,7 @@ const ServiceCard = ({ service, index }) => {
 
   return (
     <div
-      // ✅ ADDED: card wrapper glass styles (keeps your original card setup)
-      className="relative h-96 rounded-2xl overflow-hidden group backdrop-blur-lg bg-cyan-400/10 border border-cyan-300/20 shadow-xl"
+      className="service-card relative h-96 rounded-2xl overflow-hidden group backdrop-blur-lg bg-cyan-400/10 border border-cyan-300/20 shadow-xl"
       style={{
         boxShadow:
           "0 6px 18px rgba(34, 211, 238, 0.14), 0 2px 8px rgba(34, 211, 238, 0.08)",
@@ -539,7 +618,6 @@ const ServiceCard = ({ service, index }) => {
           "0 6px 18px rgba(34, 211, 238, 0.14), 0 2px 8px rgba(34, 211, 238, 0.08)";
       }}
     >
-      {/* ✅ ADDED: subtle shine for each card */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/8 via-transparent to-transparent" />
 
       <div className="p-6 space-y-2 relative z-20">
@@ -559,11 +637,7 @@ const ServiceCard = ({ service, index }) => {
           opacity: isHovered ? 0 : 1,
         }}
       >
-        <img
-          src={service.image}
-          className="w-full h-full object-cover"
-          alt={service.title}
-        />
+        <img src={service.image} className="w-full h-full object-cover" alt={service.title} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent"></div>
       </div>
 
@@ -583,10 +657,7 @@ const ServiceCard = ({ service, index }) => {
         <div className="h-full flex flex-col justify-between p-6 text-white relative bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950">
           <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-cyan-500/10 to-transparent"></div>
           <div className="flex-1 flex items-center py-4 relative z-10">
-            <p
-              className="text-sm leading-relaxed text-slate-300"
-              style={{ color: "#e5e7eb" }}
-            >
+            <p className="text-sm leading-relaxed text-slate-300" style={{ color: "#e5e7eb" }}>
               {service.description}
             </p>
           </div>
