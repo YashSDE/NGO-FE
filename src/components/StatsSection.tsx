@@ -150,24 +150,34 @@ const StatsSection = () => {
           <div className="lg:col-span-8 w-full">
             <div
               className="
-        relative overflow-hidden rounded-3xl
-        bg-[#070b1a]
-        border border-cyan-400/15
-        shadow-[0_22px_60px_-25px_rgba(34,211,238,0.38)]
-        min-h-[400px] sm:min-h-[500px] md:min-h-[580px] lg:min-h-[733px]
-        -translate-x-2 sm:-translate-x-3 md:-translate-x-5
-        transition-transform
-        flex items-center
-      "
+    relative overflow-hidden rounded-3xl
+    bg-[#070b1a]
+    border border-cyan-400/15
+    shadow-[0_22px_60px_-25px_rgba(34,211,238,0.38)]
+    min-h-[400px] sm:min-h-[500px] md:min-h-[580px] lg:min-h-[733px]
+    -translate-x-2 sm:-translate-x-3 md:-translate-x-5
+    transition-transform
+    flex items-center
+  "
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-20"
-                style={{
-                  backgroundImage: "url('/back3.png')",
-                }}
+              {/* =======================
+      BACKGROUND VIDEO
+  ======================= */}
+              <video
+                className="absolute inset-0 w-full h-full object-cover opacity-20"
+                src="/V6.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
               />
+
+              {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#050814]/65 via-[#050814]/45 to-[#050814]/30" />
 
+              {/* =======================
+      CONTENT
+  ======================= */}
               <div
                 ref={aboutRef}
                 className="relative z-10 flex h-full flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-14 w-full"
@@ -176,35 +186,27 @@ const StatsSection = () => {
                   ABOUT US
                 </p>
 
-                {/* H2 - Float from TOP to BOTTOM on scroll */}
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-cyan-300 font-medium mb-4 sm:mb-0">
                   <span className="inline-flex gap-x-2 sm:gap-x-3 flex-wrap">
-                    <span
-                      className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}
-                    >
+                    <span className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}>
                       Inspire,
                     </span>
-
-                    <span
-                      className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}
-                    >
+                    <span className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}>
                       Transform,
                     </span>
-
-                    <span
-                      className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}
-                    >
+                    <span className={`inline-block ${aboutVisible ? 'animate-floatDown' : 'opacity-0 -translate-y-12 scale-90'}`}>
                       Succeed
                     </span>
                   </span>
                 </h2>
+
                 <br />
-                {/* Paragraph - Float from BOTTOM to TOP on scroll */}
+
                 <p
                   className={`text-base sm:text-lg max-w-md sm:max-w-2xl mx-auto mt-4 ${aboutVisible ? 'animate-floatUp' : 'opacity-0 translate-y-8 scale-95'}`}
                   style={{
                     color: "#ffffff",
-                    fontWeight: "300",
+                    fontWeight: "500",
                     lineHeight: "1.6",
                     transition: "all 1s cubic-bezier(0.34, 1.56, 0.64, 1)",
                   }}
@@ -212,17 +214,16 @@ const StatsSection = () => {
                   We inspire brands through bold ideas and meaningful innovation that capture attention and spark connection. We transform businesses with powerful digital marketing and advanced IT solutions designed to elevate performance and redefine growth. We help you succeed by combining strategy, creativity, and technology to dominate the digital landscape and achieve lasting impact.
                 </p>
 
-                {/* Button - Float from BOTTOM to TOP on scroll */}
                 <div className={`mt-6 sm:mt-8 w-full flex justify-center ${aboutVisible ? 'animate-floatUp delay-700' : 'opacity-0 translate-y-8 scale-95'}`}>
                   <button
                     className="
-              rounded-full px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-wider text-white
-              bg-gradient-to-r from-cyan-400 to-blue-500
-              shadow-[0_2px_2px_-10px_rgba(0,211,238,0.7)]
-              hover:brightness-95 active:scale-[0.98]
-              transition-all duration-300
-              w-full sm:w-auto max-w-xs
-            "
+          rounded-full px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-wider text-white
+          bg-gradient-to-r from-cyan-400 to-blue-500
+          shadow-[0_2px_2px_-10px_rgba(0,211,238,0.7)]
+          hover:brightness-95 active:scale-[0.98]
+          transition-all duration-300
+          w-full sm:w-auto max-w-xs
+        "
                   >
                     LEARN MORE
                   </button>
@@ -235,6 +236,19 @@ const StatsSection = () => {
           <div className="lg:col-span-4 flex flex-col gap-4 sm:gap-6 w-full">
             {/* OUR VISION */}
             <div className="group relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#070b1a]/90 via-[#0a0f2a]/80 to-[#070b1a]/90 border border-cyan-400/20 shadow-[0_0_0_1px_rgba(34,211,238,0.2)] shadow-[0_18px_45px_-15px_rgba(34,211,238,0.15)] backdrop-blur-sm flex-1 min-h-[200px] overflow-hidden hover:shadow-[0_25px_60px_-20px_rgba(34,211,238,0.3)] transition-all duration-700 ease-out hover:border-cyan-400/40 hover:bg-gradient-to-br hover:from-[#070b1a]/95 hover:to-[#0a1428]/90">
+
+              {/* =======================
+      BACKGROUND VIDEO
+  ======================= */}
+              <video
+                className="absolute inset-0 w-full h-full object-cover opacity-15"
+                src="/vision.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+
               {/* Animated glow effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-pulse"></div>
 
@@ -245,6 +259,9 @@ const StatsSection = () => {
                 </svg>
               </div>
 
+              {/* =======================
+      CONTENT
+  ======================= */}
               <div className="relative z-10">
                 <p className="text-xs sm:text-sm font-bold tracking-[0.3em] uppercase text-cyan-300/80 mb-3 bg-gradient-to-r from-cyan-400/50 to-blue-400/50 bg-clip-text bg-[length:100%_100%] group-hover:bg-[length:200%_100%] animate-gradient-x">
                   OUR VISION
@@ -254,12 +271,14 @@ const StatsSection = () => {
                   Help Businesses <span className="text-cyan-400">Grow</span> More
                 </h3>
 
-                <p className="text-sm sm:text-base max-w-md leading-relaxed tracking-wide opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                <p
+                  className="text-sm sm:text-base max-w-md leading-relaxed tracking-wide opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
                     color: "#e2e8f0",
-                    fontWeight: "300",
+                    fontWeight: "500",
                     lineHeight: "1.7",
-                  }}>
+                  }}
+                >
                   We empower businesses with cutting-edge digital marketing and IT solutions,
                   driving exponential growth through innovation and precision.
                 </p>
@@ -271,6 +290,19 @@ const StatsSection = () => {
 
             {/* OUR MISSION */}
             <div className="group relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#070b1a]/90 via-[#0a0f2a]/80 to-[#070b1a]/90 border border-cyan-400/20 shadow-[0_0_0_1px_rgba(34,211,238,0.2)] shadow-[0_18px_45px_-15px_rgba(34,211,238,0.15)] backdrop-blur-sm flex-1 min-h-[200px] overflow-hidden hover:shadow-[0_25px_60px_-20px_rgba(34,211,238,0.3)] transition-all duration-700 ease-out hover:border-cyan-400/40 hover:bg-gradient-to-br hover:from-[#070b1a]/95 hover:to-[#0a1428]/90">
+
+              {/* =======================
+      BACKGROUND VIDEO
+  ======================= */}
+              <video
+                className="absolute inset-0 w-full h-full object-cover opacity-15"
+                src="/mission.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+
               {/* Animated glow effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-pulse"></div>
 
@@ -281,6 +313,9 @@ const StatsSection = () => {
                 </svg>
               </div>
 
+              {/* =======================
+      CONTENT
+  ======================= */}
               <div className="relative z-10">
                 <p className="text-xs sm:text-sm font-bold tracking-[0.3em] uppercase text-cyan-300/80 mb-3 bg-gradient-to-r from-cyan-400/50 to-blue-400/50 bg-clip-text bg-[length:100%_100%] group-hover:bg-[length:200%_100%] animate-gradient-x">
                   OUR MISSION
@@ -290,12 +325,14 @@ const StatsSection = () => {
                   Providing Businesses What They <span className="text-cyan-400">Truly</span> Deserve
                 </h3>
 
-                <p className="text-sm sm:text-base max-w-md leading-relaxed tracking-wide opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                <p
+                  className="text-sm sm:text-base max-w-md leading-relaxed tracking-wide opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
                     color: "#e2e8f0",
-                    fontWeight: "300",
+                    fontWeight: "500",
                     lineHeight: "1.7",
-                  }}>
+                  }}
+                >
                   Every business deserves world-class digital solutions. We deliver innovative,
                   customized services that drive real results, regardless of size or industry.
                 </p>
