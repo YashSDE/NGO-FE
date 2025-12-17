@@ -6,6 +6,8 @@ import { Routes, Route } from "react-router-dom";
 
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import BackgroundVideo from "./components/ui/BackgroundVideo";
+import WhatsAppFloating from "./components/WhatsAppFloating";
 
 // import BackgroundVideo from "./components/ui/BackgroundVideo";
 import AboutSection from "./components/AboutSection";
@@ -24,6 +26,18 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <BackgroundVideo />
+
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
+        {/* ✅ Global WhatsApp Button (MUST be outside Routes) */}
+        <WhatsAppFloating />
+      </BrowserRouter>
       {/* <BackgroundVideo /> */}
 
       {/* Put Header inside router context (main.tsx has BrowserRouter) */}
