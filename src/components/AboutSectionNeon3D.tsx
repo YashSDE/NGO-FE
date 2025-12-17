@@ -81,6 +81,7 @@ const AboutSectionNeon3D = () => {
       ref={sectionRef}
       id="about"
       className="
+       relative overflow-hidden
   backdrop-blur-lg
   bg-[#021523]
   border border-[#0ea5e980]
