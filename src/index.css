@@ -751,17 +751,28 @@ h1 {
 }
 
 
-.logo-halo{
-  position:absolute;
-  width:140px;
-  height:140px;
-  border-radius:9999px;
-  opacity:0;
-  pointer-events:none;
-  background: radial-gradient(circle, rgba(255,215,0,0.18), transparent 60%);
-  filter: blur(8px);
+.logo-halo {
+  position: absolute;
+  width: 140px;
+  height: 140px;
   transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+
+  /* 🔵 PURE BLUE THEME GLOW */
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.45) 0%,
+    rgba(56, 189, 248, 0.25) 30%,
+    rgba(56, 189, 248, 0.12) 50%,
+    transparent 70%
+  );
+
+  filter: blur(18px);
+  transition: opacity 0.25s ease;
 }
+
 
 
 .logo-sweep {
@@ -1223,4 +1234,40 @@ h1 {
 .animate-gradient-x {
   background-size: 200% 100%;
   animation: gradient-x 3s ease infinite;
+}
+
+@keyframes wave-up {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 32px;       /* ⬆️ moved a little up (was 20px) */
+  right: 20px;
+  z-index: 9999;
+
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  background-color: #25d366; /* ✅ WhatsApp green */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.wa-float:hover {
+  transform: scale(1.1);
+}
+.wa-icon {
+  font-size: 34px;   /* ⬆️ increased */
+  color: #ffffff;
 }

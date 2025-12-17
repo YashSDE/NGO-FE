@@ -7,7 +7,6 @@ import ServicesSection from "@/components/ServicesSection";
 import AppsSection from "@/components/AppsSection";
 import ProcessSection from "@/components/ProcessSection";
 import PortfolioSection from "@/components/PortfolioSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
 import HomeMarqueeStrips from "@/components/HomeMarqueeStrips";
 const Index = () => {
@@ -29,7 +28,7 @@ const Index = () => {
         <AppsSection />
         <ProcessSection />
         <PortfolioSection />
-        <TestimonialsSection />
+        
       </main>
       <Footer />
     </div>

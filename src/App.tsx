@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import BackgroundVideo from "./components/ui/BackgroundVideo";
+import WhatsAppFloating from "./components/WhatsAppFloating";
 
 const queryClient = new QueryClient();
 
@@ -15,12 +16,16 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BackgroundVideo />
+
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+
+        {/* ✅ Global WhatsApp Button (MUST be outside Routes) */}
+        <WhatsAppFloating />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
