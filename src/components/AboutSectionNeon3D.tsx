@@ -361,3 +361,4 @@ const AboutSectionNeon3D = () => {
 };
 
 export default AboutSectionNeon3D;
+

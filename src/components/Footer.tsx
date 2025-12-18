@@ -66,19 +66,19 @@ const Footer = () => {
               </span>
             ))}
             <span
-              className="gradient-text inline-block"
-              style={{
-                background: "linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                animation: isVisible
-                  ? "bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s both, float-gentle 3s ease-in-out 1s infinite"
-                  : "none",
-              }}
-            >
-              Clients
-            </span>
+  className="gradient-text inline-block"
+  style={{
+    background: "linear-gradient(135deg, #3b82f6, #8b5cf6, #6366f1)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    backgroundClip: "text",
+    animation: isVisible
+      ? "bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s both, float-gentle 3s ease-in-out 1s infinite"
+      : "none",
+  }}
+>
+  Clients
+</span>
           </h2>
         </div>
 
@@ -150,13 +150,15 @@ const Footer = () => {
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">Email</p>
-                  <p className="font-medium text-foreground truncate">info@codeology.com</p>
+                  <p className="font-medium text-foreground truncate">support@govindaniit.com
+
+</p>
                 </div>
                 <ArrowRight className="w-4 h-4 ml-auto opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
               </a>
 
               <a
-                href="tel:+1234567890"
+                href="tel:+91 9201958272"
                 className="group flex items-center gap-3 rounded-xl border border-border/40 bg-surface/40 backdrop-blur px-4 py-3 hover:border-primary/50 transition-all"
               >
                 <span className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -164,7 +166,7 @@ const Footer = () => {
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">Call</p>
-                  <p className="font-medium text-foreground truncate">+1 234 567 890</p>
+                  <p className="font-medium text-foreground truncate">+91 9201958272</p>
                 </div>
                 <ArrowRight className="w-4 h-4 ml-auto opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
               </a>
@@ -175,13 +177,14 @@ const Footer = () => {
                 </span>
                 <div>
                   <p className="text-sm text-muted-foreground">Address</p>
-                  <p className="font-medium text-foreground">123 Digital Street, Tech City, TC 12345</p>
+                  <p className="font-medium text-foreground">
+2nd Floor, Landmark plaza, 206, Satara Rd, in front of city pride multiplex, Adinath Society, Parvati Industrial Estate, Parvati Paytha, Pune, Maharashtra 411009</p>
                 </div>
               </div>
             </div>
 
             {/* Social (same premium buttons) */}
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col items-center">
   <p className="text-sm text-muted-foreground mb-3">Follow</p>
 
   <div className="flex gap-3">
@@ -317,20 +320,13 @@ const Footer = () => {
                 <div className="space-y-3 text-muted-foreground text-sm">
                   <div className="flex items-center justify-between">
                     <span>Monday - Friday</span>
-                    <span className="text-foreground font-medium">9:00 AM - 6:00 PM</span>
+                    <span className="text-foreground font-medium">11am - 7:30pm</span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span>Saturday</span>
-                    <span className="text-foreground font-medium">10:00 AM - 4:00 PM</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>Sunday</span>
-                    <span className="text-primary font-semibold">Closed</span>
-                  </div>
+                  
                 </div>
 
                 <div className="mt-5 pt-5 border-t border-border/30">
-                  <p className="text-sm text-muted-foreground mb-3">Get updates (no spam)</p>
+                  <p className="text-sm text-muted-foreground mb-3">Get updates</p>
                   <div className="flex gap-2">
                     <input
                       type="email"
@@ -352,7 +348,7 @@ const Footer = () => {
         <div className="pt-8 border-t border-border/30">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-muted-foreground text-sm">
-              © {new Date().getFullYear()} Codeology Solutions. All rights reserved.
+              © {new Date().getFullYear()} Govindani Infotech Pvt. Ltd. All rights reserved.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">

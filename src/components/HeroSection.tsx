@@ -629,46 +629,52 @@ const HeroSection = () => {
                   </Button>
 
                   <Button
-                    variant="outline"
-                    className="
-                      relative group rounded-full px-8 py-6 text-lg
-                      border-primary/50 bg-black/20 backdrop-blur-sm
-                      hover:bg-primary/5 hover:border-primary
-                      flex items-center gap-3
-                      transition-all duration-300
-                    "
-                  >
-                    <span
-                      className="
-                        pointer-events-none absolute inset-0 rounded-full
-                        bg-primary/20 opacity-0 group-hover:opacity-100
-                        blur-xl transition-opacity duration-300
-                      "
-                    />
-                    <span
-                      className="
-                        relative flex h-10 w-10 items-center justify-center
-                        rounded-full border border-primary/60 bg-primary/10
-                        overflow-hidden
-                      "
-                    >
-                      <span
-                        className="
-                          absolute inline-flex h-full w-full rounded-full
-                          border border-primary/40
-                          animate-[ping_1.5s_ease-out_infinite]
-                        "
-                      />
-                      <Play
-                        className="
-                          relative w-5 h-5 text-primary
-                          transition-transform duration-300
-                          group-hover:scale-110
-                        "
-                      />
-                    </span>
-                    <span className="relative z-10">Watch Demo</span>
-                  </Button>
+  variant="outline"
+  className="
+    relative group rounded-full px-8 py-6 text-lg
+    border-primary/50 bg-black/20 backdrop-blur-sm
+    hover:bg-primary/5 hover:border-primary
+    flex items-center gap-3
+    transition-all duration-300
+    hover:scale-105 hover:shadow-lg hover:shadow-primary/20
+  "
+>
+  <span
+    className="
+      pointer-events-none absolute inset-0 rounded-full
+      bg-primary/20 opacity-0 group-hover:opacity-100
+      blur-xl transition-opacity duration-300
+    "
+  />
+  <span
+    className="
+      relative flex h-8 w-8 items-center justify-center
+      rounded-full border border-primary/60 bg-primary/10
+      overflow-hidden
+      group-hover:bg-primary/20 transition-all duration-300
+    "
+  >
+    <span
+      className="
+        absolute inline-flex h-full w-full rounded-full
+        border border-primary/40
+        animate-[ping_1.5s_ease-out_infinite]
+        group-hover:border-primary/60
+      "
+    />
+    <Play
+      className="
+        relative w-6 h-6 text-primary
+        transition-all duration-300
+        group-hover:scale-125 group-hover:text-white
+        fill-current
+      "
+    />
+  </span>
+  <span className="relative z-10 group-hover:text-primary transition-colors duration-300">
+    Watch Demo
+  </span>
+</Button>
                 </div>
               </div>
             </div>

@@ -9,7 +9,7 @@ type PortfolioItem = {
 };
 
 const ITEMS: PortfolioItem[] = [
-  { label: "Web Projects", href: "/portfolio" },
+  { label: "Web Projects", href: "/portfolio/Virtualtour" },
   { label: "Mobile Apps", href: "/portfolio" },
   { label: "Branding", href: "/portfolio" },
   { label: "Marketing Campaigns", href: "/portfolio" },
