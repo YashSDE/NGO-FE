@@ -33,7 +33,7 @@ const ProcessSection: FC = () => {
 
   const explainerVideoSrc1 = "./V5.mp4";
   const explainerVideoSrc = "./impact6.mp4";
- 
+
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const videoContainerRef = useRef<HTMLDivElement | null>(null);
@@ -423,20 +423,25 @@ const ProcessSection: FC = () => {
             <span
               style={{
                 ...elasticStyle(showExcellence),
-                background: "linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #8b5cf6 100%)",
+                background:
+                  "linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, )",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
                 filter: showExcellence
-                  ? "blur(0) brightness(1.4) drop-shadow(0 0 8px rgba(34, 211, 238, 0.6))"
-                  : "blur(8px)",
-                fontWeight: 95,
+                  ? "blur(0) brightness(1.4) drop-shadow(0 0 2px rgba(34, 211, 238, 0.6))"
+                  : "blur(2px)",
+                fontWeight: 900, // fixed (95 is invalid)
                 position: "relative",
                 zIndex: 1,
+
+                /* 🔥 Animation */
+                animation: showExcellence
+                  ? "floatY 1.9s ease-in-out infinite"
+                  : "none",
               }}
             >
               excellence
-              <ElectricSpark show={showExcellence} />
             </span>
             <br />
           </h2>
@@ -589,7 +594,7 @@ const ProcessSection: FC = () => {
               <div className="absolute inset-0 bg-black/55 z-10" />
 
               {/* 🔹 Optional Texture / Image Overlay */}
-              
+
 
               {/* 🔹 CONTENT ON TOP */}
               <div className="relative z-20 p-6 flex-1 flex flex-col backdrop-blur-sm">
@@ -631,7 +636,7 @@ const ProcessSection: FC = () => {
           </div>
         </div>
 
-       
+
       </div>
 
       <style>{`

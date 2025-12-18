@@ -369,22 +369,7 @@ const ServicesSection = () => {
               }}
             >
               Any
-              {showAny && (
-                <span
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: "-100%",
-                    width: "100%",
-                    height: "100%",
-                    background:
-                      "linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.7), transparent)",
-                    animation: "shimmerCyan 2.5s ease-in-out infinite",
-                    pointerEvents: "none",
-                    filter: "blur(2px)",
-                  }}
-                />
-              )}
+              
             </span>
 
             {/* "Digital" */}
@@ -407,23 +392,7 @@ const ServicesSection = () => {
               }}
             >
               Digital
-              {showDigital && (
-                <span
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: "-100%",
-                    width: "100%",
-                    height: "100%",
-                    background:
-                      "linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4), transparent)",
-                    animation: "shimmerCyan 2.5s ease-in-out infinite",
-                    animationDelay: "0.4s",
-                    pointerEvents: "none",
-                    filter: "blur(2px)",
-                  }}
-                />
-              )}
+             
             </span>
 
             {/* "Solution" */}
@@ -446,23 +415,7 @@ const ServicesSection = () => {
               }}
             >
               Solution
-              {showSolution && (
-                <span
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: "-100%",
-                    width: "100%",
-                    height: "100%",
-                    background:
-                      "linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4), transparent)",
-                    animation: "shimmerCyan 2.5s ease-in-out infinite",
-                    animationDelay: "0.8s",
-                    pointerEvents: "none",
-                    filter: "blur(2px)",
-                  }}
-                />
-              )}
+              
             </span>
           </h2>
 

@@ -263,7 +263,7 @@ const AboutSectionNeon3D = () => {
                     }`}
                     style={{ color: "#e5e7eb" }}
                   >
-                    Strategy-first marketing —{" "}
+                    Strategy-first marketing {" "}
                     <span className="font-semibold" style={{ color: "#e5e7eb" }}>
                       no noise
                     </span>
@@ -287,7 +287,7 @@ const AboutSectionNeon3D = () => {
                 </div>
 
                 <button
-                  className="ml-8 inline-flex items-center gap-2 px-10 py-4 rounded-full border-2 border-[#38bdf8] text-white uppercase tracking-widest hover:bg-[#0f172a] transition-all duration-300 hover:scale-105 hover:border-[#0ea5e9]"
+                  className="ml-8 inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-[#38bdf8] text-white uppercase tracking-widest hover:bg-[#0f172a] transition-all duration-300 hover:scale-105 hover:border-[#0ea5e9]"
                   style={{
                     opacity: isContentVisible ? 1 : 0,
                     transform: isContentVisible

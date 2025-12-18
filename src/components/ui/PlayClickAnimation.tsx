@@ -6,10 +6,6 @@ type MenuItem =
   | { label: string; href: string; children?: never }
   | { label: string; children: { label: string; href: string }[]; href?: never };
 
-type Props = {
-  playClickAnimation: (el: HTMLElement | null) => void;
-};
-
 const ITEMS: MenuItem[] = [
   { label: "App Development", href: "/services/app-development" },
   { label: "Content Marketing", href: "/services/content-marketing" },
@@ -39,15 +35,42 @@ const ITEMS: MenuItem[] = [
   { label: "Web Creation", href: "/services/web-creation" },
 ];
 
-export default function ServicesDropdown({ playClickAnimation }: Props) {
+export default function ServicesDropdown() {
   const [open, setOpen] = useState(false);
   const [subOpen, setSubOpen] = useState<string | null>(null);
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  // ✅ for click animation target
+  // ✅ click animation target (trigger)
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // ✅ Your click animation (local)
+  
+
+   const playClickAnimation = (element: HTMLElement | null) => {
+    if (!element) return;
+
+    const tl = gsap.timeline();
+
+    tl.to(element, {
+      scale: 0.92,
+      duration: 0.1,
+      ease: "power2.out",
+    })
+      .to(element, {
+        scale: 1.08,
+        boxShadow: "0 0 28px rgba(34, 211, 238, 0.9)",
+        duration: 0.18,
+        ease: "elastic.out(1, 0.5)",
+      })
+      .to(element, {
+        scale: 1,
+        boxShadow: "0 0 0 rgba(0,0,0,0)",
+        duration: 0.25,
+        ease: "power2.inOut",
+      });
+
 
   // close: outside click + ESC
   useEffect(() => {
@@ -76,6 +99,8 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
   useEffect(() => {
     if (!panelRef.current) return;
 
+    gsap.killTweensOf(panelRef.current);
+
     if (open) {
       gsap.fromTo(
         panelRef.current,
@@ -102,7 +127,7 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
         onClick={(e) => {
           e.stopPropagation();
 
-          // ✅ run your existing animation (from Header)
+          // ✅ click animation on trigger
           playClickAnimation(triggerRef.current);
 
           setOpen((v) => !v);
@@ -119,7 +144,7 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
       >
         <span>Services</span>
 
-        {/* underline (same as NavLink) */}
+        {/* underline */}
         <span
           className="
             pointer-events-none
@@ -168,7 +193,7 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
                   onClick={(e) => {
                     e.stopPropagation();
 
-                    // ✅ animate each row click too (nice touch)
+                    // ✅ click animation on each row
                     playClickAnimation(e.currentTarget);
 
                     if (isParent) {
@@ -206,7 +231,7 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
                           onClick={(e) => {
                             e.stopPropagation();
 
-                            // ✅ animate submenu click
+                            // ✅ click animation on submenu item
                             playClickAnimation(e.currentTarget);
 
                             window.location.href = c.href;
@@ -227,4 +252,5 @@ export default function ServicesDropdown({ playClickAnimation }: Props) {
       </div>
     </div>
   );
-}
+  };
+};
