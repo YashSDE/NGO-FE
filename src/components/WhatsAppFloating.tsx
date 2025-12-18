@@ -1,6 +1,5 @@
-import { FaWhatsapp } from "react-icons/fa";
-
-const WhatsAppFloating: React.FC = () => {
+ import { FaWhatsapp } from "react-icons/fa";
+ const WhatsAppFloating: React.FC = () => {
   const phoneNumber = "919999999999"; // replace
   const message = "Hello! I would like to know more about your services.";
 
@@ -19,5 +18,5 @@ const WhatsAppFloating: React.FC = () => {
   );
 };
 
-export default WhatsAppFloating;
+ export default WhatsAppFloating;
 
