@@ -8,7 +8,7 @@ import AppsSection from "@/components/AppsSection";
 import ProcessSection from "@/components/ProcessSection";
 import PortfolioSection from "@/components/PortfolioSection";
 // import TestimonialsSection from "@/components/TestimonialsSection";
-import Footer from "@/components/Footer";
+//import Footer from "@/components/Footer";
 import HomeMarqueeStrips from "@/components/HomeMarqueeStrips";
 import OptimalResults from "@/components/OptimalResults";
 import OurApps from "@/components/OurApps";
@@ -37,7 +37,7 @@ const Index = () => {
         
         {/* <TestimonialsSection /> */}
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };
