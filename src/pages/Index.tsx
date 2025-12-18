@@ -11,6 +11,8 @@ import PortfolioSection from "@/components/PortfolioSection";
 //import Footer from "@/components/Footer";
 import HomeMarqueeStrips from "@/components/HomeMarqueeStrips";
 import OptimalResults from "@/components/OptimalResults";
+import OurApps from "@/components/OurApps";
+import AppBenefitsSection from "@/components/AppBenefitsSection";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -22,7 +24,7 @@ const Index = () => {
   <div className="h-2 md:h-2 " />
 
   {/* 🔜 THIS WILL BE YOUR MOVING STRIPS */}
-  
+       
        <HomeMarqueeStrips />
         <ClientLogos />
         <AboutSection />

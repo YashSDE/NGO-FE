@@ -289,13 +289,12 @@ entranceTl.add(() => {
         }
       `}</style>
 
-     <div className="container mx-auto px-4 relative z-10 mt-14 md:mt-18 lg:mt-22">
-
+      <div className="container mx-auto px-4 relative z-10 pt-20">
         {/* Section Header */}
         <div className="text-center mb-6">
-          <span className="text-blue-600 font-medium mb-2 flex items-center gap-4 justify-center text-sm">
-            <Sparkles className="w-3 h-3 animate-pulse" />
-            Our Products
+          <span className="text-blue-600 font-medium mb-2 flex items-center gap-2 justify-center text-sm">
+            <Sparkles className="w-3 h-3 animate-pulse text-semibold" />
+            Our Apps
             <Sparkles className="w-3 h-3 animate-pulse" style={{ animationDelay: "0.3s" }} />
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -306,6 +305,7 @@ entranceTl.add(() => {
             Explore our portfolio of mobile applications designed to solve real-world problems
             and enhance user experiences.
           </p>
+          <br /><br />
         </div>
         {/* Apps Grid */}
         <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto" style={{ perspective: "1000px" }}>
