@@ -27,58 +27,102 @@ const AppsSection = () => {
         // Make cards visible immediately
         gsap.set(cardsRef.current, { opacity: 1 });
 
+        // Make cards visible immediately
+gsap.set(cardsRef.current, { opacity: 1 });
+
+// 1) ONE entrance timeline (all cards same motion)
+const entranceTl = gsap.timeline({
+  scrollTrigger: {
+    trigger: sectionRef.current,
+    start: "top 80%",
+    toggleActions: "play none none none",
+  },
+});
+
+entranceTl.fromTo(
+  cardsRef.current,
+  {
+    y: 60,
+    opacity: 0,
+    scale: 0.92,
+    rotation: 0,
+  },
+  {
+    y: 0,
+    opacity: 1,
+    scale: 1,
+    rotation: 0,
+    duration: 1.2,
+    ease: "power3.out",
+    stagger: 0.15,
+  }
+);
+
+// 2) ONE floating tween for all cards (same motion always)
+entranceTl.add(() => {
+  gsap.to(cardsRef.current, {
+    y: -3,
+    duration: 2,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    stagger: 0, // all same motion
+  });
+});
+
+        
         // Unique staggered entrance - cards fly in from different directions with rotation
-        cardsRef.current.forEach((card, index) => {
-          if (!card) return;
-
-          // Different entrance direction for each card
-          const directions = [
-            { x: -200, rotation: -180 }, // Left with spin
-            { y: -200, rotation: 360 },   // Top with full rotation
-            { x: 200, rotation: 180 }     // Right with spin
-          ];
-
-          const direction = directions[index % 3];
-
-          gsap.fromTo(
-            card,
-            {
-              ...direction,
-              scale: 0.5,
-              opacity: 0,
-            },
-            {
-              x: 0,
-              y: 0,
-              rotation: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 1.5,
-              delay: index * 0.2,
-              ease: "elastic.out(1, 0.6)",
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top 80%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
-        });
+        // cardsRef.current.forEach((card, index) => {
+        //   if (!card) return;
+          
+        //   // Different entrance direction for each card
+        //   const directions = [
+        //     { x: -200, rotation: -180 }, // Left with spin
+        //     { y: -200, rotation: 360 },   // Top with full rotation
+        //     { x: 200, rotation: 180 }     // Right with spin
+        //   ];
+          
+        //   const direction = directions[index % 3];
+          
+        //   gsap.fromTo(
+        //     card,
+        //     {
+        //       ...direction,
+        //       scale: 0.5,
+        //       opacity: 0,
+        //     },
+        //     {
+        //       x: 0,
+        //       y: 0,
+        //       rotation: 0,
+        //       scale: 1,
+        //       opacity: 1,
+        //       duration: 1.5,
+        //       delay: index * 0.2,
+        //       ease: "elastic.out(1, 0.6)",
+        //       scrollTrigger: {
+        //         trigger: sectionRef.current,
+        //         start: "top 80%",
+        //         toggleActions: "play none none none",
+        //       },
+        //     }
+        //   );
+        // });
 
         cardsRef.current.forEach((card) => {
-          if (card) {
-            // Wait till entrance animation finishes before starting float
-            gsap.to(cardsRef.current, {
-              y: -3,
-              duration: 2,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-              delay: 1.6,
-              stagger: 0
-            });
-          }
-        });
+  if (card) {
+    // Wait till entrance animation finishes before starting float
+//     gsap.to(cardsRef.current, {
+//   y: -3,
+//   duration: 2,
+//   repeat: -1,
+//   yoyo: true,
+//   ease: "sine.inOut",
+//   delay: 1.6,
+//   stagger: 0
+// });
+  }
+});
 
         // Phone screen parallax effect on hover
         cardsRef.current.forEach((card) => {
@@ -323,35 +367,31 @@ const AppsSection = () => {
 
                       {/* Bottom section with heading and name */}
                       <div className="app-heading-bg p-3 absolute bottom-0 left-0 right-0 rounded-b-lg">
-                        <p className="text-[9px] app-heading-text font-semibold tracking-wider mb-0.5 uppercase">{app.heading}</p>
-                        <p className="text-sm font-bold app-heading-text">{app.name}</p>
-                      </div>
-
-                    </div>
-                  </div>
-
-                  {/* Notch with Glow */}
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-gray-900 rounded-full shadow-inner" />
-
-                  {/* Screen Reflection */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none rounded-[36px]" />
-                </div>
-              </div>
-
-              {/* Bottom Glow Line */}
+  <p className="text-[9px] app-heading-text font-semibold tracking-wider mb-0.5 uppercase">{app.heading}</p>
+  <p className="text-sm font-bold app-heading-text">{app.name}</p>
+</div>
+    </div>
+     </div>
+        {/* Notch with Glow */}
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-gray-900 rounded-full shadow-inner" />
+                  
+        {/* Screen Reflection */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none rounded-[36px]" />
+         </div>
+         </div>
+        {/* Bottom Glow Line */}
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-600 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           ))}
         </div>
-
-      </div> {/* container div ending here, after cards */}
-      {/* Add the button here */}
-      <div className="flex justify-center mt-12 mb-6">
-        <button type="button" className="discover-btn">
-          Discover More
-          <span>➡️</span>
-        </button>
-      </div>
+        </div> {/* container div ending here, after cards */}
+{/* Add the button here */}
+<div className="flex justify-center mt-12 mb-6">
+  <button type="button" className="discover-btn">
+    Discover More
+    <span>➡️</span>
+  </button>
+</div>
 
     </section>
   );

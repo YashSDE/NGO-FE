@@ -750,17 +750,28 @@ h1 {
 }
 
 
-.logo-halo{
-  position:absolute;
-  width:140px;
-  height:140px;
-  border-radius:9999px;
-  opacity:0;
-  pointer-events:none;
-  background: radial-gradient(circle, rgba(255,215,0,0.18), transparent 60%);
-  filter: blur(8px);
+.logo-halo {
+  position: absolute;
+  width: 140px;
+  height: 140px;
   transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+
+  /* 🔵 PURE BLUE THEME GLOW */
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.45) 0%,
+    rgba(56, 189, 248, 0.25) 30%,
+    rgba(56, 189, 248, 0.12) 50%,
+    transparent 70%
+  );
+
+  filter: blur(18px);
+  transition: opacity 0.25s ease;
 }
+
 
 
 .logo-sweep {
