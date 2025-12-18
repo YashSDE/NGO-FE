@@ -182,9 +182,6 @@ const StatsSection = () => {
                 ref={aboutRef}
                 className="relative z-10 flex h-full flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-14 w-full"
               >
-                <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold tracking-widest text-cyan-400 opacity-0 data-[visible=true]:opacity-100 transition-all duration-700 delay-100">
-                  ABOUT US
-                </p>
 
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-cyan-300 font-medium mb-4 sm:mb-0">
                   <span className="inline-flex gap-x-2 sm:gap-x-3 flex-wrap">
@@ -368,9 +365,7 @@ const StatsSection = () => {
                       overflow: "hidden",
                       paddingBottom: "0.3rem",
                       // Floating glow trail effect
-                      background: showAny
-                        ? "linear-gradient(90deg, transparent 0%, rgba(34,211,238,0.1) 50%, transparent 100%)"
-                        : "transparent",
+                      
                       backgroundSize: showAny ? "200% 100%" : "0% 100%",
                       backgroundPosition: showAny ? "-200% 0" : "0 0",
                     }}

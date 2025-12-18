@@ -81,6 +81,9 @@ import PortfolioSection from "./components/PortfolioSection";
 import StatsSection from "./components/StatsSection";
 import ClientLogos from "./components/ClientLogos";
 import OptimalResults from "./components/OptimalResults";
+import Header from "./components/Header";
+import AppDevelopment from "./pages/AppDevelopmet"
+
 
 const queryClient = new QueryClient();
 
@@ -98,7 +101,8 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/about" element={<AboutSection />} />
-        <Route path="/services" element={<ServicesSection />} />
+        <Route path="/services/" element={<ServicesSection />} />
+         <Route path="/services/app-development" element={<AppDevelopment />} />
         <Route path="/portfolio" element={<PortfolioSection />} />
         <Route path="/pricing" element={<StatsSection />} />
         <Route path="/clients" element={<ClientLogos />} />

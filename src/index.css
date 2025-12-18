@@ -1234,39 +1234,70 @@ h1 {
   background-size: 200% 100%;
   animation: gradient-x 3s ease infinite;
 }
+       @keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
 
-@keyframes wave-up {
-  0%, 100% {
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-150%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(150%); opacity: 0; }
+}
+
+@keyframes shine {
+  0% { left: -35%; }
+  100% { left: 135%; }
+}
+
+@keyframes underlinePulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.7; transform: scaleY(0.8); }
+}
+
+
+  .heading-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(var(--waveX), -50%);
+    width: 46%;
+    height: 0.32em; /* thin */
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: var(--waveO);
+
+    background: linear-gradient(
+      90deg,
+      rgba(34, 211, 238, 0) 0%,
+      rgba(224, 242, 254, 0.9) 50%,
+      rgba(34, 211, 238, 0) 100%
+    );
+
+    filter: blur(8px);
+    mix-blend-mode: screen;
+  }
+  @keyframes floatY {
+  0% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
-
-.wa-float {
-  position: fixed;
-  bottom: 32px;       /* ⬆️ moved a little up (was 20px) */
-  right: 20px;
-  z-index: 9999;
-
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-
-  background-color: #25d366; /* ✅ WhatsApp green */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s ease;
-}
-
-.wa-float:hover {
-  transform: scale(1.1);
-}
-.wa-icon {
-  font-size: 34px;   /* ⬆️ increased */
-  color: #ffffff;
-}
+      
+   
