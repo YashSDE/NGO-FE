@@ -106,7 +106,7 @@ const OptimalResults = () => {
       const cards = cardsRef.current.filter(Boolean);
       cards.forEach((card, index) => {
         card.addEventListener("mouseenter", (e) => handleMouseEnter(e as any, index));
-        card.addEventListener("mouseleave", handleMouseLeave);
+        
       });
     }, 100);
 

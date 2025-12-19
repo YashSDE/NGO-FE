@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AppsSection from "@/components/AppsSection";
-import Footer from "@/components/Footer";
+// import Footer from "@/components/Footer";
 import OurApps from "@/components/OurApps";
 import AppBenefitsSection from "@/components/AppBenefitsSection";
 import EnhancedSection2 from "@/components/EnhancedSection2";
@@ -496,7 +496,7 @@ const AppDevelopment = () => {
             <EnhancedSection2 />
             <AppBenefitsSection />
             <OurApps />
-            <Footer />
+            {/* <Footer /> */}
         </>
     );
 };
