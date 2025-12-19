@@ -105,7 +105,7 @@ const PortfolioSection = () => {
         <div className="text-center mb-12 md:mb-14">
           <div className="mb-5 flex justify-center">
             <div className="inline-block relative">
-              <h3 className="text-primary font-medium text-lg relative z-10">
+              <h3 className="text-primary font-medium text-lg relative z-10 mt-4">
   {'Have a Look at our featured projects'.split(' ').map((word, wordIdx) => (
     <span key={wordIdx} className="inline-block mr-2">
       {word.split('').map((char, i) => (

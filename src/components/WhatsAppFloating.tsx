@@ -1,18 +1,46 @@
-import { FaWhatsapp } from "react-icons/fa";
+//  import { FaWhatsapp } from "react-icons/fa";
+//  const WhatsAppFloating: React.FC = () => {
+//   const phoneNumber = "919999999999"; // replace
+//   const message = "Hello! I would like to know more about your services.";
+
+//   const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+//   return (
+//     <a
+//       href={url}
+//       target="_blank"
+//       rel="noopener noreferrer"
+//       aria-label="Chat on WhatsApp"
+//       className="wa-float"
+//     >
+//       <FaWhatsapp className="wa-icon" />
+//     </a>
+//   );
+// };
+
+//  export default WhatsAppFloating;
+
+
+ import { FaWhatsapp } from "react-icons/fa";
+
+
 type Props = {
   phone?: string;               // "919876543210" (no +, no spaces)
   message?: string;            // prefilled message
 };
+
 const buildLink = (phone: string, message?: string) => {
   const clean = phone.replace(/[^\d]/g, "");
   const base = `https://wa.me/${clean}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 };
+
 export default function WhatsappFloating({
   phone,
   message = "Hi! I want to know more.",
 }: Props) {
   const href = buildLink(phone, message);
+
   return (
     <a
       href={href}
@@ -21,6 +49,7 @@ export default function WhatsappFloating({
       aria-label="Chat on WhatsApp"
       className="
         fixed bottom-6 right-6 z-[9999]
+
         grid place-items-center
         h-14 w-14 rounded-full
         shadow-[0_18px_55px_rgba(0,0,0,0.45)]
@@ -28,13 +57,14 @@ export default function WhatsappFloating({
         hover:scale-110 active:scale-95
         focus:outline-none focus:ring-2 focus:ring-[#25D366]/40
       "
-      style={{ backgroundColor: "#25D366" }} // :white_check_mark: real WhatsApp green
+      style={{ backgroundColor: "#25D366" }} // ✅ real WhatsApp green
     >
       {/* subtle glow */}
       <span
         className="pointer-events-none absolute -inset-2 rounded-full blur-xl opacity-60"
         style={{ backgroundColor: "rgba(37, 211, 102, 0.35)" }}
       />
+
       {/* official-style WhatsApp mark (white) */}
       <svg
   viewBox="0 0 32 32"
