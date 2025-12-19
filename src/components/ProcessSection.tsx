@@ -424,20 +424,22 @@ const ProcessSection: FC = () => {
               style={{
                 ...elasticStyle(showExcellence),
                 background:
-                  "linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, )",
+                  "linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #8b5cf6 100%)", // ✅ FIXED
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
+
                 filter: showExcellence
-                  ? "blur(0) brightness(1.4) drop-shadow(0 0 2px rgba(34, 211, 238, 0.6))"
-                  : "blur(2px)",
-                fontWeight: 900, // fixed (95 is invalid)
+                  ? "blur(0) brightness(1.4) drop-shadow(0 0 4px rgba(34, 211, 238, 0.8))"
+                  : "blur(0.8px)",
+
+                fontWeight: 320,
                 position: "relative",
                 zIndex: 1,
 
-                /* 🔥 Animation */
+                /* 🔥 Vertical floating animation */
                 animation: showExcellence
-                  ? "floatY 1.9s ease-in-out infinite"
+                  ? "floatY 1.2s ease-in-out infinite"
                   : "none",
               }}
             >
