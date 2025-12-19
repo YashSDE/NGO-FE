@@ -54,7 +54,10 @@ const App = () => (
         
         <Footer />
       {/* Global WhatsApp button (outside Routes) */}
-      <WhatsAppFloating />
+    <WhatsAppFloating
+  phone="919876543210"
+  message="Hi! I need to enquire."
+/>
     </TooltipProvider>
   </QueryClientProvider>
 );

@@ -9,7 +9,7 @@ type MenuItem = {
 };
 
 const ITEMS: MenuItem[] = [
-  { label: "360° Virtual Tour", href: "/portfolio/virtual-tour" },
+  { label: "360° Virtual Tour", href: "/portfolio/virtualtour" },
   { label: "Apps", href: "/portfolio/apps" },
   { label: "Graphic Designs", href: "/portfolio/graphic-designs" },
   { label: "Video Editing", href: "/portfolio/video-editing" },

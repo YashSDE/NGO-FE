@@ -238,8 +238,8 @@ entranceTl.add(() => {
   return (
     <section ref={sectionRef} className="pb-4 pt-0 relative overflow-hidden">
       {/* Animated Background Elements */}
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-purple-500/20 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute top-1/2 left-0 w-72 h-72 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: "1s" }} />
 
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -329,14 +329,14 @@ entranceTl.add(() => {
                     {app.name}
                   </h3>
                   {/* Glowing Category Badge */}
-                  <span className="text-[9px] text-blue-600 font-medium uppercase tracking-wider inline-block px-2 py-0.5 rounded-full bg-blue-50 backdrop-blur-sm border border-blue-200 shadow-sm shadow-blue-500/20">
+                  <span className="text-[9px] text-cyan-600 font-medium uppercase tracking-wider inline-block px-2 py-0.5 rounded-full bg-blue-50 backdrop-blur-sm border border-blue-200 shadow-sm shadow-blue-500/20">
                     {app.category}
                   </span>
                 </div>
               </div>
 
               {/* App Preview */}
-              <div className="aspect-[4/5] flex items-center justify-center p-4 relative overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900
+              <div className="aspect-[4/5] flex items-center justify-center p-4 relative overflow-hidden bg-gradient-to-br from-gray-900 via-cyan-900 to-cyan-900
 
 ">
                 {/* Animated Background Grid */}
