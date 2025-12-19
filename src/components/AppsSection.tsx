@@ -336,7 +336,7 @@ entranceTl.add(() => {
               </div>
 
               {/* App Preview */}
-              <div className="aspect-[4/5] flex items-center justify-center p-4 relative overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900
+              <div className="aspect-[4/5] flex items-center justify-center p-4 relative overflow-hidden bg-gradient-to-br from-gray-900 via-cyan-900 to-cyan-900
 
 ">
                 {/* Animated Background Grid */}
