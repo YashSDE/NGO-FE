@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { Youtube, ShoppingBag, ArrowRight } from "lucide-react";
+import { FaYoutube } from "react-icons/fa";
 
 const AboutSectionNeon3D = () => {
   const cardRef = useRef(null);
@@ -287,18 +288,48 @@ const AboutSectionNeon3D = () => {
                   </p>
                 </div>
 
-                <button
-                  className="ml-8 inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-[#38bdf8] text-white uppercase tracking-widest hover:bg-[#0f172a] transition-all duration-300 hover:scale-105 hover:border-[#0ea5e9]"
+                <div
+                  className="ml-8 flex flex-wrap items-center gap-4"
                   style={{
                     opacity: isContentVisible ? 1 : 0,
                     transform: isContentVisible
                       ? "translateY(0)"
                       : "translateY(20px)",
                     transitionDelay: "900ms",
+                    transition: "all 1000ms ease-out",
                   }}
                 >
-                  Discover More <ArrowRight className="h-5 w-5" />
-                </button>
+                  <span className="inline-flex items-center gap-2 text-black/80 bg-white/70 uppercase tracking-widest font-semibold text-lg rounded-full px-7 py-2 shadow-lg">
+  Discover More
+  <ArrowRight className="h-5 w-5" />
+</span>
+                  
+                  <div className="flex items-center gap-3">
+                    {/* YouTube Icon */}
+                    <a
+                      href="https://youtube.com/@sujeetgovindani?si=u2CfkroPk0GdNTKT"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center justify-center w-12 h-12 rounded-full border-2 border-[#38bdf8] bg-[#0f172a]/50 hover:bg-[#ff0000] hover:border-[#ff0000] transition-all duration-300 hover:scale-110"
+                      aria-label="Visit YouTube Channel"
+                    >
+                      <FaYoutube className="h-6 w-6 text-[#38bdf8] group-hover:text-white transition-colors duration-300" />
+                      <div className="absolute inset-0 rounded-full bg-[#ff0000] opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300" />
+                    </a>
+
+                    {/* Amazon Icon */}
+                    <a
+                      href="https://www.amazon.in/stores/SUJEET-GOVINDANI/author/B08ZMRQSYY?ref=ap_rdr&shoppingPortalEnabled=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center justify-center w-12 h-12 rounded-full border-2 border-[#38bdf8] bg-[#0f172a]/50 hover:bg-[#ff9900] hover:border-[#ff9900] transition-all duration-300 hover:scale-110"
+                      aria-label="Visit Amazon Author Page"
+                    >
+                      <ShoppingBag className="h-6 w-6 text-[#38bdf8] group-hover:text-white transition-colors duration-300" />
+                      <div className="absolute inset-0 rounded-full bg-[#ff9900] opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -361,4 +392,3 @@ const AboutSectionNeon3D = () => {
 };
 
 export default AboutSectionNeon3D;
-

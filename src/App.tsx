@@ -17,6 +17,7 @@ import OptimalResults from "./components/OptimalResults";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import AppDevelopment from "./pages/AppDevelopmet"
+import NGOPartnersSection from "./components/NGOPartnersSection";
 
 
 const queryClient = new QueryClient();
@@ -39,7 +40,8 @@ const App = () => (
          <Route path="/services/app-development" element={<AppDevelopment />} />
         <Route path="/portfolio" element={<PortfolioSection />} />
         <Route path="/pricing" element={<StatsSection />} />
-        <Route path="/clients" element={<ClientLogos />} />
+        {/* <Route path="/clients" element={<ClientLogos />} /> */}
+         <Route path="/clients" element={<NGOPartnersSection />} />
         <Route path="/blogs" element={<OptimalResults />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/portfolio/Virtualtour" element={<Virtualtour />} />

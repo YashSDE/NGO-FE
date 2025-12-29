@@ -13,6 +13,7 @@ import HomeMarqueeStrips from "@/components/HomeMarqueeStrips";
 import OptimalResults from "@/components/OptimalResults";
 import OurApps from "@/components/OurApps";
 import AppBenefitsSection from "@/components/AppBenefitsSection";
+import NGOPartnersShowcase from "@/components/NGOPartnersSection";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -26,7 +27,7 @@ const Index = () => {
   {/* 🔜 THIS WILL BE YOUR MOVING STRIPS */}
        
        <HomeMarqueeStrips />
-        <ClientLogos />
+        <NGOPartnersShowcase />
         <AboutSection />
         <StatsSection />
         <ServicesSection />
