@@ -1,0 +1,121 @@
+.app-benefits {
+  position: relative;
+  padding: 120px 8vw 140px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* background image kept behind content */
+.app-benefits__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(0, 255, 200, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 100%, rgba(255, 0, 200, 0.18), transparent 55%),
+    #050013;
+  background-image: url("/assets/app-benefits-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* content above bg */
+.app-benefits__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* leave visual breathing room so background is visible */
+.app-benefits__inner::before {
+  content: "";
+  display: block;
+  height: 40px;
+}
+
+/* top label */
+.app-benefits__eyebrow {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff4ffb;
+  margin-bottom: 18px;
+}
+
+/* main heading: heavier + larger */
+.app-benefits__title {
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #f9f9ff;
+  margin-bottom: 80px;
+}
+
+/* cards */
+.app-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.benefit {
+  padding: 32px 26px 28px;
+  background: rgba(10, 0, 30, 0.88);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 180, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+/* neon icon circle */
+.benefit__icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  background: radial-gradient(circle, #ff4ffb 0%, #ffb3ff 55%, #ff4ffb 100%);
+  color: #180019;
+  box-shadow: 0 0 26px rgba(255, 79, 251, 0.9);
+}
+
+.benefit__title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.benefit__text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #d1c6ff;
+}
+
+/* responsive */
+@media (max-width: 1024px) {
+  .app-benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-benefits {
+    padding: 80px 6vw 90px;
+  }
+
+  .app-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-benefits__title {
+    margin-bottom: 50px;
+  }
+}
